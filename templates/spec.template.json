@@ -1,0 +1,47 @@
+{
+  "pipeline_name": "example-media-pipeline",
+  "modality": "image_or_video",
+  "spec_version": 1,
+  "max_rounds": 3,
+  "reasoning": {
+    "initial_level": "high",
+    "fix_level": "medium"
+  },
+  "observability": {
+    "video": {
+      "source_fps": 60,
+      "review_fps": 10,
+      "segment_review_fps": 30,
+      "min_defect_frames": 4,
+      "coarse_media_resolution": "low",
+      "final_media_resolution": "default"
+    },
+    "image": {
+      "target_resolution": [1080, 1350],
+      "judge_max_edge_px": 1024,
+      "detail_height_px": 24,
+      "min_detail_px": 20,
+      "roi_crops": ["text", "face", "hands"],
+      "reference_side_by_side": true
+    }
+  },
+  "items": [
+    {
+      "item_id": "item_01",
+      "description": "Replace with beat description (video) or shot/card brief (image)",
+      "output_path": "out/item_01.png",
+      "params": {
+        "seed": 42,
+        "width": 1080,
+        "height": 1350,
+        "prompt": "Structured prompt read by generator, never hardcoded in script",
+        "negative_prompt": "blurry text, extra fingers, watermark"
+      },
+      "checks": {
+        "exact_text": "SHIP IT",
+        "must_include": ["centered headline", "clean margin"],
+        "must_avoid": ["clipped text", "watermark"]
+      }
+    }
+  ]
+}

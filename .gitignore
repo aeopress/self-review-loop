@@ -1,0 +1,18 @@
+# Local development notes (do not publish)
+_docs.local/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS & editor files
+.DS_Store
+.vscode/
+.idea/
+
+# Runtime / test outputs
+out/
+snapshots/
+ship_locks.json
+review.md
